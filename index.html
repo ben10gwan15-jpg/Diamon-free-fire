@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Camera</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+
+<h2>📸 إلتقط تصويرة</h2>
+
+<video id="video" autoplay style="width:90%;"></video><br><br>
+<button onclick="takePhoto()">📷 صوّر</button>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<script>
+  const video = document.getElementById("video");
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => video.srcObject = stream);
+
+  function takePhoto() {
+    const canvas = document.getElementById("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    const photo = canvas.toDataURL("image/jpeg");
+
+    Telegram.WebApp.sendData(photo);
+    Telegram.WebApp.close();
+  }
+</script>
+
+</body>
+</html>
